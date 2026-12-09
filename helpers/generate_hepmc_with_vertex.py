@@ -253,7 +253,7 @@ def parse_args():
         description="Generate true HepMC3 AsciiV3 files with explicit vertex information."
     )
 
-    parser.add_argument("-- ", default="particles.hepmc")
+    parser.add_argument("--output", default="particles.hepmc")
     parser.add_argument("--n-events", type=int, default=100)
     parser.add_argument("--pdg-id", type=int, default=22)
     parser.add_argument("--seed", type=int, default=12345)

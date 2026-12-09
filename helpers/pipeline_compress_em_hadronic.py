@@ -8,8 +8,8 @@ import h5py
 import numpy as np
 
 
-STEP2POINT = Path("/eos/user/s/siyuch/step2point/examples/run_step2point_pipeline.py")
-ROOT2H5 = Path("/eos/user/s/siyuch/simulation/step2point_checks/dataset/root2h5.py")
+STEP2POINT = Path("../step2point/examples/run_step2point_pipeline.py")
+ROOT2H5 = Path("../step2point/examples/root2h5.py")
 TIME_CUTS = [10.0, 400.0]
 
 # ENERGIES = ["1GeV", "100GeV", "1TeV"]
@@ -23,7 +23,7 @@ Y_POS = {
 
 COMPACT_XML = {
     "ODD": f"{os.environ['ODD_INSTALL']}/share/OpenDataDetector/xml/OpenDataDetector.xml",
-    "CLD": "/eos/user/s/siyuch/simulation/step2point_checks/simulation/CLD_o2_v07.xml",
+    "CLD": "../step2point/examples/CLD_o2_v07.xml",
 }
 
 ALGORITHMS = [
@@ -635,15 +635,6 @@ def process_one(energy, detector):
                 "--tmax", str(time_cut),
                 "--label", str(label),
             ])
-
-            # run_cmd([
-            #     "python",
-            #     "/eos/user/s/siyuch/step2point/examples/render_shower_display.py",
-            #     "--input", origin_h5, merged_file,
-            #     "--label", "origin", label,
-            #     "--out", f"./{detector}/{energy}/plots/{detector}_{energy}_rendered_showers_display_{label}_{time_cut}ns.png",
-            #     "--axis", "0", "1", "0",
-            # ])
 
 
 def main():
